@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 
-// Diagnostics are for local development only; never expose them in a deployed build.
+// Diagnostics must never ship: runtime config includes secrets such as the payments key.
 export async function GET() {
-  if (process.env.NODE_ENV === "production") {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-  return NextResponse.json({ ok: true, env: process.env.NODE_ENV });
+  return NextResponse.json({ error: "Not found" }, { status: 404 });
 }
