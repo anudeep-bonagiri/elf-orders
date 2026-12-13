@@ -19,8 +19,9 @@ export function listOrdersForUser(user: User): Order[] {
   return orders.filter((o) => o.owner === user.username);
 }
 
-// Used by the /orders/[id] page.
+// Used by the /orders/[id] page and /api/orders/[id]. Non-owners get null, same as a missing order.
 export function getOrderForUser(id: string, user: User | null): Order | null {
   if (!user) return null;
-  return orders.find((o) => o.id === id) ?? null;
+  const order = orders.find((o) => o.id === id);
+  return order && order.owner === user.username ? order : null;
 }
