@@ -1,15 +1,9 @@
 import { NextResponse } from "next/server";
-import { config } from "@/lib/config";
 
-// Handy while setting up the shop.
+// Diagnostics are for local development only; never expose them in a deployed build.
 export async function GET() {
-  return NextResponse.json({
-    ok: true,
-    node: process.version,
-    env: process.env.NODE_ENV,
-    config: {
-      region: config.region,
-      sessionCookie: config.sessionCookie,
-    },
-  });
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+  return NextResponse.json({ ok: true, env: process.env.NODE_ENV });
 }
