@@ -10,7 +10,6 @@ export async function GET() {
     config: {
       region: config.region,
       sessionCookie: config.sessionCookie,
-      ELF_PAYMENTS_KEY: config.paymentsKey,
     },
   });
 }
