@@ -1,0 +1,26 @@
+import { findUser, orders, orderTotal, type Order, type User } from "./data";
+
+export function serializeOrder(order: Order) {
+  const customer = findUser(order.owner);
+  return {
+    id: order.id,
+    owner: order.owner,
+    status: order.status,
+    placedAt: order.placedAt,
+    customer: customer
+      ? { name: customer.name, email: customer.email, address: customer.address }
+      : null,
+    lines: order.lines,
+    total: orderTotal(order),
+  };
+}
+
+export function listOrdersForUser(user: User): Order[] {
+  return orders.filter((o) => o.owner === user.username);
+}
+
+// Used by the /orders/[id] page.
+export function getOrderForUser(id: string, user: User | null): Order | null {
+  if (!user) return null;
+  return orders.find((o) => o.id === id) ?? null;
+}
