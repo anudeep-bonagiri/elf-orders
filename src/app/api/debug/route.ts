@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
 
-// Handy while setting up the shop.
+// Handy while setting up the shop. Never exposes secrets and is disabled in production.
 export async function GET() {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
   return NextResponse.json({
     ok: true,
     node: process.version,
@@ -10,7 +13,6 @@ export async function GET() {
     config: {
       region: config.region,
       sessionCookie: config.sessionCookie,
-      ELF_PAYMENTS_KEY: config.paymentsKey,
     },
   });
 }
