@@ -12,7 +12,7 @@ export function BuyButton({ itemId, price }: { itemId: number; price: number }) 
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ itemId, quantity: 1, price }),
+      body: JSON.stringify({ itemId, quantity: 1 }),
     });
     setState(res.ok ? "done" : "error");
     router.refresh();

@@ -17,8 +17,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "unknown item" }, { status: 400 });
   }
   const quantity = Math.max(1, Math.floor(Number(body?.quantity) || 1));
-  // The catalog page already sends the price it showed, so use it.
-  const unitPrice = typeof body?.price === "number" ? body.price : item.price;
+  const unitPrice = item.price;
 
   const order: Order = {
     id: String(nextOrderId++),
