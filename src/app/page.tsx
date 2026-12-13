@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BuyButton } from "@/components/BuyButton";
 import { SignIn } from "@/components/SignIn";
 import { catalog, formatPrice, orderTotal } from "@/lib/data";
 import { listOrdersForUser } from "@/lib/orders";
@@ -20,6 +21,7 @@ export default async function Home() {
           <tr>
             <th>Item</th>
             <th className="num">Price</th>
+            {user ? <th /> : null}
           </tr>
         </thead>
         <tbody>
@@ -27,6 +29,11 @@ export default async function Home() {
             <tr key={item.id}>
               <td>{item.name}</td>
               <td className="num">{formatPrice(item.price)}</td>
+              {user ? (
+                <td className="num">
+                  <BuyButton itemId={item.id} price={item.price} />
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>
