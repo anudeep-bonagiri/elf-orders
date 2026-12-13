@@ -1,8 +1,16 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { orders, users } from "@/lib/data";
+import { getRequestUser } from "@/lib/session";
 
 // Customer export for the admin team.
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const user = getRequestUser(req);
+  if (!user) {
+    return NextResponse.json({ error: "sign in required" }, { status: 401 });
+  }
+  if (user.role !== "admin") {
+    return NextResponse.json({ error: "admin only" }, { status: 403 });
+  }
   const customers = users
     .filter((u) => u.role === "customer")
     .map((u) => ({
