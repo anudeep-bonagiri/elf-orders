@@ -22,5 +22,6 @@ export function listOrdersForUser(user: User): Order[] {
 // Used by the /orders/[id] page.
 export function getOrderForUser(id: string, user: User | null): Order | null {
   if (!user) return null;
-  return orders.find((o) => o.id === id) ?? null;
+  const order = orders.find((o) => o.id === id);
+  return order && order.owner === user.username ? order : null;
 }
